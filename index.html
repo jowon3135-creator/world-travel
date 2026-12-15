@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>두근두근 세계여행 · 인천공항 마을 0.10.15</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>두근두근 세계여행 · 인천공항 마을 0.10.16</title>
 <meta name="description" content="인천공항에서 출발해 세계 곳곳의 친구들을 만나 보세요. 도쿄의 벚꽃 거리부터 교토의 찻집, 후지산까지 직접 여행할 수 있어요!">
 <link rel="canonical" href="https://jowon3135-creator.github.io/world-travel/">
 <meta property="og:type" content="website">
@@ -216,6 +216,15 @@ function path(a,b){
  route=[];for(let n=best;n[2];n=n[2])route.unshift(n.slice(0,2))
 }
 function travel(i,plan=null){if(!inside&&i===2)prepareHall(trip.at);clearMove();handoff=plan;intent=i;keys.clear();path(places[i][2],places[i][3])}
+function drawWalkTarget(context,u,v){
+ context.save()
+ context.beginPath()
+ context.ellipse(u,v,28,13,0,0,Math.PI*2)
+ context.strokeStyle='#058f95'
+ context.lineWidth=5
+ context.stroke()
+ context.restore()
+}
 function clearMove(){handoff=null;keys.clear();route=[];intent=-1}
 function closeTalk(){talk.hidden=true;low.hidden=false;cv.focus({preventScroll:true})}
 let currentChat=null
@@ -744,7 +753,7 @@ function paint(t){
   ctx.fillText(background.loadingNow?'풍경을 불러오고 있어요':'화면을 눌러 다시 불러와요',(w/2-ox)/sc,(h/2-oy)/sc);return
  }
  ctx.drawImage(inside?terminalLayer(background,trip.at):background,0,0)
- if(route.length){let [u,v]=route.at(-1);ctx.beginPath();ctx.ellipse(u,v,28,13,0,0,7);ctx.strokeStyle='#058f95';ctx.lineWidth=5;ctx.stroke()}
+ if(route.length){const [u,v]=route.at(-1);drawWalkTarget(ctx,u,v)}
  drawFriends(false)
  ctx.font='bold 21px "Malgun Gothic",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';tags(false)
  ctx.fillStyle='#39233954';ctx.beginPath();ctx.ellipse(x-8,y-3,35,10,0,0,7);ctx.fill()
@@ -1835,6 +1844,7 @@ function render(t){
  g.save();g.translate(x,y);g.rotate(i+t*.001);g.fillStyle=i%2?'#d54e1d':'#ffad23';g.beginPath()
  for(let j=0;j<14;j++){let a=j*Math.PI/7,r=j%2?3:8;g.lineTo(r*Math.cos(a),r*Math.sin(a))}g.fill();g.restore()}
  if(room===1||room===3)for(let i=0;i<23;i++){let y=(t*.046+i*237)%720,x=(i*163+Math.sin(t*.001+i)*28-cameraX*.6+2560)%1280;g.fillStyle='#ffd1df';g.beginPath();g.ellipse(x,y,6,3,t*.002+i,0,7);g.fill()}
+ if(goal&&!scene&&panel.hidden)drawWalkTarget(g,goal[0]-cameraX,goal[1])
  actors.clearRect(0,0,1280,720)
  locals(t,false,g)
  const layer=scene?g:actors
