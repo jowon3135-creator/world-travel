@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>두근두근 세계여행 · 인천공항 마을 0.10.13</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>두근두근 세계여행 · 인천공항 마을 0.10.14</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#482713;color:#38271f;font: bold 16px 'Noto Sans KR','Malgun Gothic',sans-serif}body:before{content:'';position:fixed;inset:-40px;background:linear-gradient(#36150099,#35180588),url(assets/common/cover-3b4d17d12f.webp) center/cover;filter:blur(22px);z-index:-1}
 main{min-height:100dvh;display:grid;place-items:center}section{width:min(100vw,177.77dvh);aspect-ratio:16/9;position:relative;background:url(assets/common/cover-3b4d17d12f.webp) center/cover;container-type:inline-size;box-shadow:0 0 50px #250a0080}nav{position:absolute;top:54%;width:31%;left:34.5%;display:grid;gap:1.1cqw;font-size:1.9cqw}
@@ -209,14 +209,20 @@ function say(title,body,options){
 const people=[{"id":"npc01","name":"유이","cityId":0,"country":"일본","group":"인천공항 광장","role":"종이접기 달인","trait":"수줍지만 손재주가 좋아","intro":"저기… 손바닥 좀 펼쳐 볼래? 짠! 종이학이야. 일본에서는 종이접기를 오리가미라고 해.","questions":[{"q":"왜 날개가 달라?","a":"한쪽을 조금 더 길게 접었거든. 멀리서도 내 종이학을 알아보려고! 넌 어떤 표시를 남길래?"},{"q":"가방엔 뭐가 있어?","a":"소풍 때 먹을 오니기리야. 주먹밥을 삼각형으로 빚고 김으로 감쌌어. 종이학이랑 나란히 놓으니 산과 새 같지?"}],"revisit":"네가 오기 전에 작은 학을 하나 더 접었어. 큰 학 등에 태워 볼까?","fps":7,"sprite":"npc01"},{"id":"npc02","name":"루이","cityId":1,"country":"프랑스","group":"인천공항 광장","role":"꼬마 사진가","trait":"엉뚱한 장면을 잘 찾아","intro":"오늘 파리에서 에펠탑을 두 개나 찍었어. 내 사진 속 두 번째 탑은 거꾸로 서 있지!","questions":[{"q":"어떻게 두 개야?","a":"센강에 비친 탑이야. 배가 지나가니까 물결이 일어서 탑이 춤을 추더라!"},{"q":"사진에 빨간 건 뭐야?","a":"앗, 내 손가락인 줄 알았는데 크레프에 바른 딸기잼이야. 사진을 찍다 간식까지 찍었네!"}],"revisit":"이번엔 물웅덩이에 비친 비행기를 찍었어. 하늘이 발밑에 있더라!","fps":6,"sprite":"npc02"},{"id":"npc03","name":"아미라","cityId":2,"country":"이집트","group":"인천공항 광장","role":"책 속 탐험가","trait":"질문을 적어 두는 걸 좋아해","intro":"내 책갈피마다 물음표가 있어. 오늘의 질문은 이거야. 사막 가까이에 어떻게 초록색 밭이 있을까?","questions":[{"q":"물은 어디서 와?","a":"카이로를 지나는 나일강에서 밭으로 물을 끌어다 써. 지도에서 강을 따라 손가락으로 길을 그려 봐."},{"q":"다음 책갈피는?","a":"기자의 피라미드야. 옆에서 보면 세모인데 밑바닥은 네모래. 위에서 내려다보면 어떤 선이 보일까?"}],"revisit":"오늘은 코샤리를 먹다가 질문을 적었어. 밥과 마카로니와 콩이 한 그릇에 다 들어가면 숟가락으로 뭘 먼저 뜰까?","fps":7,"sprite":"npc03"},{"id":"npc04","name":"카이우","cityId":3,"country":"브라질","group":"인천공항 광장","role":"축구 친구","trait":"처음 만난 친구도 잘 챙겨","intro":"우리 팀은 한 자리 남았어. 바로 네 자리! 난 상파울루에선 운동장에서 뛰고, 바닷가에 놀러 가면 모래밭에서도 공을 차.","questions":[{"q":"모래밭은 어때?","a":"발이 푹푹 빠져서 금방 지쳐. 공도 멀리 안 굴러가서 친구들이랑 더 가까이 서서 패스해."},{"q":"쉬는 시간엔 뭐 해?","a":"치즈빵을 나눠 먹어. 브라질에서는 팡 지 케이주라고 해. 어, 공처럼 생겼다고 차면 안 돼!"}],"revisit":"아까 혼자 있던 친구도 같이 놀기로 했어. 이젠 두 팀으로 나눌 수 있겠다!","fps":8,"sprite":"npc04"},{"id":"npc05","name":"서준","cityId":6,"country":"대한민국","group":"현지 친구","role":"지하철 길잡이","trait":"길 찾기를 놀이로 만들어","intro":"내 지도에 동그라미를 두 개 그렸어. 인천공항에서 서울역까지 가는 길을 손가락으로 달려 볼래?","questions":[{"q":"한 번에 갈 수 있어?","a":"응! 공항철도를 타면 돼. 나는 창밖으로 바다가 보이는 다리를 건널 때가 제일 좋아."},{"q":"다른 열차로 바꾸려면?","a":"두 노선이 만나는 역에서 내려서 갈아타면 돼. 이걸 환승이라고 해. 공항에서도 비행기를 갈아탈 수 있대!"}],"revisit":"오늘은 엘리베이터가 있는 길을 표시했어. 무거운 가방을 끌고 가는 친구도 편하게!","fps":7,"sprite":"npc05"},{"id":"npc06","name":"하린","cityId":6,"country":"대한민국","group":"현지 친구","role":"부채춤 연습생","trait":"몸짓으로 이야기해","intro":"하나, 둘, 활짝! 내 부채가 무슨 꽃 같아? 친구들이랑 부채춤을 연습 중이야.","questions":[{"q":"여럿이 추면 어때?","a":"둥글게 서서 부채 끝을 살짝 겹쳐. 그러면 작은 부채 여섯 개가 커다란 꽃 한 송이가 돼!"},{"q":"파도도 만들 수 있어?","a":"맨 왼쪽 친구부터 차례로 팔을 올렸다 내려. 네 손부터 시작해 볼까? 내가 바로 따라 할게."}],"revisit":"어제는 빨리 펴는 연습만 했는데 오늘은 친구를 기다리는 연습을 했어. 꽃이 더 예뻐졌지!","fps":8,"sprite":"npc12"},{"id":"npc07","name":"하루토","cityId":0,"country":"일본","group":"현지 친구","role":"기차 관찰가","trait":"작은 차이도 놓치지 않아","intro":"내 모형 기차의 앞부분을 봐. 코가 길쭉하지? 일본의 빠른 열차 신칸센이야.","questions":[{"q":"왜 코가 길어?","a":"빠르게 달릴 때 공기를 부드럽게 가르도록 만든 거야. 터널에 들어갈 때 나는 소리를 줄이는 데도 도움이 된대."},{"q":"어디에 앉을까?","a":"도쿄에서 오사카로 갈 땐 오른쪽 창가! 날이 맑으면 후지산을 볼 수 있거든. 돌아올 땐 어느 쪽일까?"}],"revisit":"정답은 왼쪽이야! 모형 기차를 반대로 돌려 보니까 금방 알겠지?","fps":7,"sprite":"npc06"},{"id":"npc08","name":"사쿠라","cityId":0,"country":"일본","group":"현지 친구","role":"계절 기록가","trait":"색깔로 하루를 기억해","intro":"같은 도쿄 공원에서 그린 그림 두 장이야. 한 장은 연분홍, 한 장은 초록. 같은 나무인데 말이야.","questions":[{"q":"어느 그림이 먼저야?","a":"내가 봄에 벚꽃을 그린 게 먼저야. 꽃잎이 떨어지고 나니 초록 잎이 무성해졌어."},{"q":"꽃이 다 지면 아쉬워?","a":"조금은! 그래도 연못에 꽃잎이 모이면 분홍색 길이 생겨. 바람이 불 때마다 길이 바뀌어."}],"revisit":"오늘은 나뭇잎 그림자만 그려 봤어. 초록색 연필을 하나도 안 썼다니까!","fps":7,"sprite":"npc13"},{"id":"npc09","name":"가브리엘","cityId":1,"country":"프랑스","group":"현지 친구","role":"빵집 단골","trait":"소리 흉내를 잘 내","intro":"바스락, 빠삭! 파리의 우리 동네 빵집에서 갓 사 온 바게트야. 끝부분은 집에 가기 전에 사라져.","questions":[{"q":"누가 먹었어?","a":"헤헤, 나야. 겉은 딱딱한데 속은 폭신해. 빵 봉투를 보면 내가 몇 입 먹었는지 들킬걸?"},{"q":"남은 빵은 어떻게 해?","a":"우리 집은 다음 날 얇게 썰어 구워서 수프에 띄워. 수프를 쏙 빨아들이면 또 다른 맛이 나!"}],"revisit":"오늘은 빵 끝을 동생한테 양보했어. 대신 반대쪽 끝은 내 거야!","fps":8,"sprite":"npc07"},{"id":"npc10","name":"엠마","cityId":1,"country":"프랑스","group":"현지 친구","role":"색깔 수집가","trait":"다른 생각을 듣기 좋아해","intro":"파리의 오르세 미술관에서 그림보다 먼저 그린 게 있어. 아주 커다란 시계야!","questions":[{"q":"미술관에 왜 큰 시계가 있어?","a":"그 건물이 예전에는 기차역이었대. 기차를 기다리던 사람들도 저 시계를 봤을까?"},{"q":"그림은 어떻게 봐?","a":"먼저 멀리서 보고 가까이에서 다시 봐. 멀리서 본 강물이 가까이 가니까 파란색이랑 노란색 점이더라!"}],"revisit":"친구는 내 그림에서 새를 찾았어. 난 구름을 그렸는데 말이야. 넌 뭐가 보여?","fps":7,"sprite":"npc14"},{"id":"npc11","name":"오마르","cityId":2,"country":"이집트","group":"현지 친구","role":"사막 관찰가","trait":"조용히 기다릴 줄 알아","intro":"쉿, 모래 위에 작은 발자국이 두 줄이야. 카이로 밖 사막으로 가족 여행을 갔을 때 찍은 사진이야.","questions":[{"q":"누구 발자국이야?","a":"발자국 끝에 도마뱀이 있었어! 바위 그늘이랑 색이 비슷해서 한참 만에 찾았지."},{"q":"왜 쌍안경을 가져가?","a":"멀리서도 동물을 볼 수 있으니까. 가까이 쫓아가지 않아도 꼬리까지 잘 보여."}],"revisit":"사진을 다시 보니까 발자국 옆에 가는 줄도 있어. 꼬리가 스친 자국일까?","fps":6,"sprite":"npc08"},{"id":"npc12","name":"누르","cityId":2,"country":"이집트","group":"현지 친구","role":"옛 글자 탐정","trait":"수수께끼 내기를 즐겨","intro":"새랑 눈이랑 물결이 나란히 있어. 그림책일까, 옛 이집트의 글일까?","questions":[{"q":"그림으로 글을 썼어?","a":"응! 상형 문자라고 해. 어떤 그림은 뜻을 나타내고 어떤 그림은 소리를 나타냈어."},{"q":"두루마리는 뭘로 만들었어?","a":"내 건 종이 모형이야. 옛날에는 파피루스라는 식물의 줄기 속을 얇게 잘라 겹치고 눌러서 쓰기도 했대."}],"revisit":"이번엔 내 이름을 그림으로 나타내 보고 있어. 너라면 어떤 그림을 고를래?","fps":8,"sprite":"npc15"},{"id":"npc13","name":"루카스","cityId":3,"country":"브라질","group":"현지 친구","role":"숲 탐험가","trait":"작은 생물도 소중히 여겨","intro":"잎사귀에 난 구멍으로 하늘을 봐! 내 꿈은 브라질 북쪽의 아마존 열대 우림을 걸어 보는 거야.","questions":[{"q":"숲 바닥은 어때?","a":"키 큰 나무들이 위쪽에서 햇빛을 가려서 한낮에도 어두운 곳이 많대. 나뭇잎 지붕이 있는 셈이지."},{"q":"상파울루에도 숲이 있어?","a":"응, 내가 사는 상파울루 근처에는 대서양림이 있어. 브라질의 숲이 모두 아마존인 건 아니야."}],"revisit":"오늘은 돋보기로 잎맥을 봤어. 꼭 도시의 골목길처럼 갈라져 있더라!","fps":7,"sprite":"npc09"},{"id":"npc14","name":"비아","cityId":3,"country":"브라질","group":"현지 친구","role":"리듬 대장","trait":"누구든 놀이에 끌어들여","intro":"둥, 짤랑! 이건 판데이루야. 브라질에서 삼바를 연주할 때도 쓰는 악기야. 손뼉으로 내 소리에 답해 볼래?","questions":[{"q":"왜 두 소리가 나?","a":"가운데를 두드리면 둥! 옆에 달린 작은 금속판은 흔들 때마다 짤랑짤랑 울려."},{"q":"같이 연주하자!","a":"내가 둥, 둥 하면 넌 짝! 이번엔 내가 한 번만 칠게. 넌 몇 번 치고 싶어?"}],"revisit":"저기 캐리어 바퀴도 다다닥, 다다닥! 공항 전체가 우리 악단 같아.","fps":7,"sprite":"npc16"},{"id":"npc15","name":"웨이","cityId":4,"country":"대만","group":"현지 친구","role":"간식 실험가","trait":"궁금하면 직접 비교해","intro":"내 가방에 굵은 빨대랑 가는 빨대가 있어. 타이베이에서 산 버블티엔 어떤 걸 쓸까?","questions":[{"q":"굵은 빨대!","a":"딩동댕! 쫀득한 알갱이가 지나갈 길이 필요하거든. 타피오카 펄이라고 불러."},{"q":"알갱이는 뭘로 만들어?","a":"카사바라는 식물의 뿌리에서 얻은 전분이야. 브라질 친구가 말한 치즈빵에도 같은 재료가 들어간대!"}],"revisit":"오늘은 얼음이 녹기 전이랑 후의 맛을 비교했어. 내 실험 노트가 조금 젖었어.","fps":6,"sprite":"npc10"},{"id":"npc16","name":"메이","cityId":4,"country":"대만","group":"현지 친구","role":"등불 디자이너","trait":"밤 풍경을 상상해","intro":"타이베이에서 등불 축제를 보고 왔어. 내가 가장 좋아한 건 커다란 물고기 모양 등이었어!","questions":[{"q":"어떻게 물고기가 헤엄쳐?","a":"불빛이 머리부터 꼬리까지 차례로 켜졌어. 가만히 있는 물고기가 움직이는 것 같았지."},{"q":"네 등에는 뭘 그렸어?","a":"매화꽃을 그렸어. 불을 켜면 빨간 종이 위로 하얀 꽃이 환하게 떠올라."}],"revisit":"다음엔 비행기 모양 등을 만들래. 작은 창마다 친구 얼굴을 하나씩 그릴 거야!","fps":8,"sprite":"npc17"},{"id":"npc17","name":"마르코","cityId":5,"country":"이탈리아","group":"현지 친구","role":"건물 스케치광","trait":"모양 속 규칙을 찾아","intro":"로마의 콜로세움을 그리다가 연필이 뭉툭해졌어. 무지개처럼 둥근 문이 계속 나오거든!","questions":[{"q":"둥근 문 이름은 뭐야?","a":"위쪽이 둥글게 휜 모양을 아치라고 해. 다리 밑에서도 비슷한 모양을 찾을 수 있어."},{"q":"문이 왜 그렇게 많아?","a":"경기장에 많은 사람이 드나들었거든. 우리 학교 운동회가 끝날 때 문이 하나뿐이면 어떨까?"}],"revisit":"오늘은 건물 말고 아치 사이로 보이는 하늘을 칠했어. 파란 무늬가 됐어!","fps":7,"sprite":"npc11"},{"id":"npc18","name":"소피아","cityId":5,"country":"이탈리아","group":"현지 친구","role":"맛 이야기꾼","trait":"고민도 즐거운 놀이로 바꿔","intro":"로마의 젤라토 가게에서 제일 어려운 문제를 만났어. 맛은 스무 가지인데 두 가지만 고를 수 있대!","questions":[{"q":"어떤 맛을 골랐어?","a":"레몬이랑 딸기! 한입씩 번갈아 먹으면 새콤했다가 달콤했다가 해. 넌 뭘 고를래?"},{"q":"젤라토가 무슨 뜻이야?","a":"이탈리아어로 아이스크림을 젤라토라고 해. 우리 동네 가게는 계절마다 과일 맛이 달라져."}],"revisit":"결국 동생이랑 서로 다른 맛을 두 가지씩 골랐어. 이제 네 가지 맛을 이야기할 수 있지!","fps":7,"sprite":"npc18"},{"id":"npc19","name":"지민","cityId":6,"country":"대한민국","group":"여행객","role":"대학생","trait":"먼저 말을 걸고 귀 기울여","intro":"안녕! 난 다른 나라 학교에서 한 학기 동안 공부하러 가. 가방에서 제일 무거운 건 우리 학교 친구들이 만든 책이야.","questions":[{"q":"무슨 책이에요?","a":"친구들의 하루를 그림으로 그린 책이야. 통학길부터 점심시간까지! 새 학교 친구들에게도 한 장씩 부탁하려고."},{"q":"뭐가 제일 궁금해요?","a":"쉬는 시간이야. 같은 놀이를 다른 이름으로 부를 수도 있잖아. 네 학교에서는 어떤 놀이가 인기야?"}],"revisit":"책에 빈 페이지를 하나 남겨 놨어. 네가 좋아하는 놀이도 그려 줄래?","fps":7,"sprite":"npc19"},{"id":"npc20","name":"아키라","cityId":0,"country":"일본","group":"여행객","role":"사진작가","trait":"느긋하게 변화를 기다려","intro":"이 사진 네 장을 보세요. 전부 도쿄의 한 골목에서 같은 자리에 서서 찍었답니다. 달라진 게 보이나요?","questions":[{"q":"왜 같은 곳에 가요?","a":"봄에는 꽃잎이, 여름에는 짙은 그늘이 길을 덮어요. 자리를 바꾸지 않아야 계절이 바꾼 것이 잘 보이죠."},{"q":"멋진 사진의 비결은요?","a":"오늘은 바닥을 한번 보세요. 빗물이 고였다면 물속에 건물이 거꾸로 서 있을지도 몰라요. 파리의 루이도 좋아하는 방법이죠."}],"revisit":"오늘 찍은 사진의 주인공은 작은 우산이에요. 회색 거리에서 노란 우산 하나가 얼마나 밝던지!","fps":6,"sprite":"npc20"},{"id":"npc21","name":"클레르","cityId":1,"country":"프랑스","group":"여행객","role":"요리사","trait":"실수도 새 요리로 만들어","intro":"오늘은 프랑스 남부의 채소 요리 라타투이를 소개할게요. 제 수첩에는 같은 요리 그림이 두 장이나 있어요.","questions":[{"q":"두 장이 왜 달라요?","a":"한쪽은 채소를 둥글게 썰고 다른 쪽은 깍둑썰기했어요. 토마토랑 가지가 같은데도 전혀 다른 그림이 됐죠?"},{"q":"요리사는 여행 가서 뭘 해요?","a":"시장부터 찾아요. 그곳에서 많이 보이는 채소를 그리고 어떤 음식을 해 먹는지 물어봐요. 네 동네 시장도 궁금하네요!"}],"revisit":"수첩에 토마토즙이 묻었어요. 동그란 얼룩에 꼭지를 그리니 진짜 토마토 같죠?","fps":7,"sprite":"npc21"},{"id":"npc22","name":"살마","cityId":2,"country":"이집트","group":"여행객","role":"건축가","trait":"사는 사람의 말을 먼저 들어","intro":"집을 그리기 전에 꼭 묻는 말이 있어요. 하루 중에 가족이 어디에서 가장 오래 지내나요?","questions":[{"q":"왜 그걸 물어봐요?","a":"할머니가 창가에서 책 읽기를 좋아하신대요. 햇빛은 들어오고 눈은 덜 부시도록 창 위에 그늘을 만들었어요."},{"q":"카이로의 집은 어때요?","a":"제가 좋아하는 옛집에는 가운데에 마당이 있어요. 둘레의 건물이 그늘을 만들죠. 카이로에는 높은 아파트도 많답니다."}],"revisit":"오늘은 키가 작은 어린이의 눈높이에서 창문을 그렸어요. 앉아서도 나무가 보였으면 해서요.","fps":6,"sprite":"npc22"},{"id":"npc23","name":"페드루","cityId":3,"country":"브라질","group":"여행객","role":"배낭여행자","trait":"길을 천천히 즐기는 낙천가","intro":"허허, 내 배낭이 커 보이지? 그래도 딱 한 자리는 비워 둔다네. 여행을 다녀올 때마다 그 자리가 꼭 채워지거든.","questions":[{"q":"뭘 넣으세요?","a":"여행 중에 받은 그림과 편지란다. 제일 오래된 건 브라질의 강가 마을에서 친구가 그려 준 뱃길 지도야."},{"q":"강에도 길이 있어요?","a":"그럼! 아마존강 주변에는 배로 이웃 마을을 오가는 곳이 있단다. 선착장에서 친구를 기다리니 꼭 버스 정류장 같았지."}],"revisit":"예전 지도를 펼쳐 보니 구석에 물고기가 그려져 있구나. 이제야 발견했어. 허허!","fps":6,"sprite":"npc23"},{"id":"npc24","name":"민석","cityId":6,"country":"대한민국","group":"여행객","role":"회사원","trait":"차근차근 순서를 정리해","intro":"제 가방엔 한국에서 만든 색연필이 있어요. 다른 나라 문구점에 이 연필을 소개하러 가는 길이에요.","questions":[{"q":"연필도 비행기를 타요?","a":"오늘은 보여 드릴 몇 자루만 저랑 같이 가요. 큰 상자가 아주 많으면 배로 보내는 방법도 있어요."},{"q":"무역이 뭐예요?","a":"나라 사이에 물건이나 서비스를 사고파는 일이에요. 한국에서 만든 연필을 외국에 팔거나 외국에서 만든 공책을 사 오는 것처럼요."}],"revisit":"문구점에서 왼손잡이도 열기 쉬운 상자를 부탁했어요. 돌아가면 만드는 분들과 의논해야겠네요.","fps":8,"sprite":"npc24"},{"id":"npc25","name":"린","cityId":4,"country":"대만","group":"여행객","role":"화가","trait":"작은 풍경을 오래 바라봐","intro":"타이베이에서 오래된 건물을 그리다 비가 왔어요. 그런데 그림에는 빗방울이 하나도 떨어지지 않았지요. 어디에 있었을까요?","questions":[{"q":"우산을 쓰셨어요?","a":"두 손은 그림을 그리느라 바빴어요. 건물 위층이 길 쪽으로 튀어나와 아래에 지붕 있는 보도가 생겼거든요. 대만에서는 치러우라고 해요."},{"q":"비 오는 날엔 뭘 그려요?","a":"바닥에 비친 가게 불빛을 그려요. 물 위에선 똑바른 선도 흔들흔들 춤추는 선으로 바뀌지요."}],"revisit":"내 그림 한구석에 지나가던 빨간 우산을 그려 넣었어요. 그날의 빗소리가 다시 들리는 것 같아요.","fps":6,"sprite":"npc25"},{"id":"npc26","name":"쥔","cityId":4,"country":"대만","group":"여행객","role":"비행기 수집가","trait":"숫자와 기호를 잘 기억해","intro":"내 모형 비행기 밑에 TPE라고 썼어. 이건 내 이름이 아니야. 어디로 날아가는지 알려 주는 힌트야!","questions":[{"q":"TPE가 어디야?","a":"대만 타오위안 국제공항이야. 공항마다 이렇게 짧은 표시가 있어. 인천공항은 ICN이야."},{"q":"도쿄는 뭐라고 써?","a":"하네다공항은 HND, 나리타공항은 NRT야. 같은 도쿄로 가더라도 도착 공항이 다를 수 있어!"}],"revisit":"모형 비행기 표를 만들고 있어. 로마 피우미치노 공항으로 가는 표에는 FCO라고 썼어.","fps":8,"sprite":"npc26"},{"id":"npc27","name":"로사","cityId":5,"country":"이탈리아","group":"여행객","role":"음악가","trait":"생활 속 소리를 음악으로 바꿔","intro":"잠깐 귀를 기울여 봐요. 또르르, 딱! 방금 내 악보에 새 리듬이 하나 들어왔답니다.","questions":[{"q":"무슨 소리였어요?","a":"여행 가방이 굴러가다 바닥 틈을 지나는 소리였어요. 나는 로마의 돌길에서도 재미있는 리듬을 많이 찾지요."},{"q":"바이올린으로 흉내 내요?","a":"그럼요. 활을 길게 그어 바퀴 소리를 내고 줄을 손가락으로 톡 뜯어요. 이번엔 손뼉으로 끝소리를 맡아 줄래요?"}],"revisit":"브라질에서 온 비아가 이 곡에 짤랑 소리를 더해 줬어요. 곡 이름은 공항 산책이랍니다.","fps":6,"sprite":"npc27"},{"id":"npc28","name":"루카","cityId":5,"country":"이탈리아","group":"여행객","role":"항공 정비사","trait":"꼼꼼하고 팀워크를 중시해","intro":"내 공구함에는 공구마다 꼭 맞는 자리가 있어요. 하나라도 빠지면 빈자리가 금방 눈에 띄죠. 퍼즐 같지 않나요?","questions":[{"q":"일을 마치면 뭘 해요?","a":"사용한 공구가 모두 돌아왔는지 확인하고 한 일을 기록해요. 다음에 일하는 동료도 바로 알 수 있게요."},{"q":"혼자 비행기를 다 살펴요?","a":"여러 사람이 나눠서 살펴요. 로마 공항에서 함께 일하는 동료들은 모르는 게 있으면 꼭 서로 물어본답니다."}],"revisit":"오늘은 새 동료가 좋은 질문을 했어요. 덕분에 늘 쓰던 기록을 더 알아보기 쉽게 바꿨죠!","fps":7,"sprite":"npc28"}]
 const npcSheets=["assets/npc/npc01-cc3e20e915.webp","assets/npc/npc02-4700ce3dfa.webp","assets/npc/npc03-915b216a1c.webp","assets/npc/npc04-0552867b78.webp","assets/npc/npc05-9a24b4aad5.webp","assets/npc/npc06-b539f0d7d4.webp","assets/npc/npc07-1e88b4597e.webp","assets/npc/npc08-0aa395c330.webp","assets/npc/npc09-a7699403b3.webp","assets/npc/npc10-9a1f851d9f.webp","assets/npc/npc11-8a8aa4dd99.webp","assets/npc/npc12-e5809d2051.webp","assets/npc/npc13-106059000a.webp","assets/npc/npc14-449e0e4083.webp","assets/npc/npc15-86c6c5c113.webp","assets/npc/npc16-68961ac4c0.webp","assets/npc/npc17-c9c95a4b9d.webp","assets/npc/npc18-6530b392d0.webp","assets/npc/npc19-f41837ec1b.webp","assets/npc/npc20-64aad69c4f.webp","assets/npc/npc21-01224fb5cd.webp","assets/npc/npc22-4f82a5a1f5.webp","assets/npc/npc23-97f5c62537.webp","assets/npc/npc24-3de1ddf3dd.webp","assets/npc/npc25-de259e4a39.webp","assets/npc/npc26-cf39cda207.webp","assets/npc/npc27-03ced0d939.webp","assets/npc/npc28-e3f3c1fd0b.webp"]
 // Start one request per image. Reuse in-flight and loaded images.
-function requestImage(img,url,failed){
+function releaseImage(img){
+ if(!img)return
+ img.onload=img.onerror=null
+ img.loadingNow=false
+ img.removeAttribute('src')
+}
+function requestImage(img,url,failed,loaded){
  if(img.naturalWidth||img.loadingNow)return
  img.loadingNow=true
- img.onload=()=>{img.loadingNow=false}
+ img.onload=()=>{img.loadingNow=false;img.onload=img.onerror=null;loaded?.()}
  let retry=true
  img.onerror=()=>{
   if(retry){retry=false;img.src=url;return}
-  img.loadingNow=false;failed?.()
+  img.loadingNow=false;img.onload=img.onerror=null;failed?.()
  }
  img.src=url
 }
@@ -251,6 +257,21 @@ function prepareHall(at){
  const group=[...residents,...guests]
  loadPeople(group)
  pendingHall={at,owner:trip,group}
+}
+// Retain the current and last stop, so short round trips reuse the same images.
+let recentStops=[]
+function trimStops(reset=false){
+ recentStops=reset?[]:[{image:inside?(airportArt[trip.at]||hall):bg,group:cast},...recentStops.slice(0,1)]
+ for(const image of [...airportArt,hall,bg]){
+  if(image.src&&!recentStops.some(stop=>stop.image===image))releaseImage(image)
+ }
+ for(const d of people)if(d.img&&!recentStops.some(stop=>stop.group.includes(d))){
+  releaseImage(d.img);delete d.img
+ }
+ if(terminalCache&&!recentStops.some(stop=>stop.image===terminalCache.img)){
+  terminalCache.canvas.width=0;terminalCache=null
+ }
+ if(reset){pendingHall=null;cast=[];releaseImage(atlas)}
 }
 function populate(room){
  if(room){
@@ -409,7 +430,7 @@ const cairoCounters=[380,790,1205].map((u,j)=>[u,522,u,604,'',lines[j][0],u,325]
 const parisCounters=[373,795,1213].map((u,j)=>[u,520,u,600,'',lines[j][0],u,320])
 let walkers=[]
 function scene(room){
- inside=room;populate(room);clearMove();closeTalk();near=-1
+ inside=room;populate(room);trimStops();clearMove();closeTalk();near=-1
  x=room?795:450;y=room?818:521;dir=room?4:0
  places.splice(0,3,...(room?((trip.at===4||trip.at===5)?tpeCounters:trip.at===3?gruCounters:trip.at===2?cairoCounters:trip.at===1?parisCounters:counters):outdoors))
  walkers=(room?lounge:base).map(([u,v],j)=>({u,v,target:u,pause:j*.57,step:0,sign:1,move:false}))
@@ -626,7 +647,7 @@ function arrival(){
  x=790;y=713;dir=1;steps=0;motion=false;near=-1;started=last=performance.now();trip=active?(records.get(active).trip??={at:6,to:null,likes:[],seen:[6],log:[6]}):{at:6,to:null,likes:[],seen:[6],log:[6]};scene(trip.at!==6);if(!inside){x=790;y=713;dir=1}
  cancelAnimationFrame(anim);tick(last)
 }
-$('#home').onclick=()=>say('첫 화면으로','마을에서 나갈까요? 체험하기로 시작한 여행은 처음부터 다시 시작해요.',[['계속 여행하기'],['나가기',()=>{field.hidden=true;document.body.style.overflow='';cancelAnimationFrame(anim);clearMove()}]])
+$('#home').onclick=()=>say('첫 화면으로','마을에서 나갈까요? 체험하기로 시작한 여행은 처음부터 다시 시작해요.',[['계속 여행하기'],['나가기',()=>{field.hidden=true;document.body.style.overflow='';cancelAnimationFrame(anim);clearMove();trimStops(true);tokyo.clearArt();clearMapArt();cv.width=cv.height=1}]])
 $('#my').onclick=openPass
 task.onclick=()=>{closeTalk();inside?directory():travel(2)}
 $('#backyard').onclick=()=>trip.at===0?tokyo():scene(false)
@@ -926,7 +947,7 @@ function makeRouteMap(map,points){
  }
 }
 
-let prepareMap
+let prepareMap,clearMapArt
 const viewAtlas=(()=>{
 const root=host.attachShadow({mode:'open'})
 root.innerHTML="<style>\n*{box-sizing:border-box}:host{background:#122a42;margin:0;overflow:hidden;font:bold 18px 'Noto Sans CJK KR','Malgun Gothic',sans-serif;color:#173b51}main{position:absolute;left:50%;top:50%;width:1440px;height:810px;overflow:hidden;transform-origin:center;box-shadow:inset 0 0 0 5px #714222;background:#42b8db}canvas{position:absolute;inset:0;touch-action:none;cursor:grab}button,select{color:inherit;font:inherit;cursor:pointer}button,select,.tab{border:3px solid #57391f;background:linear-gradient(#fffdf0,#ffe9b8);border-radius:15px;box-shadow:0 4px #844a27,0 7px 8px #113e553b,inset 0 2px #fff;padding:9px 18px}\nbutton:hover,select:hover{filter:brightness(1.06);transform:translateY(-2px)}button:focus-visible{outline:4px solid #ee6740}\nheader,footer{position:absolute;left:0;right:0;display:flex;align-items:center;gap:12px;padding:0 23px;pointer-events:none}header{top:15px}header>*,footer>*{pointer-events:auto}\n.tab{display:flex;align-items:center;gap:10px;padding:4px 19px 4px 7px;font-size:25px;color:#fff3c8;background:#173c58;border-color:#ffe7a0;box-shadow:0 4px #482e20;margin-right:auto}\n.icon{width:50px;height:50px;display:inline-block;background:url(assets/common/map-icons-2a36e80db9.webp) 0 0/400% 400%}\nheader button{min-width:50px;padding:8px 13px;font-size:20px}header select{height:52px}footer{bottom:0;height:99px;background:linear-gradient(#a36939,#6a361e);border-top:5px ridge #fcce86;gap:9px}\nfooter button{display:flex;align-items:center;text-align:left;gap:9px;flex:1;min-width:0;padding:6px 9px;height:73px;margin-bottom:5px;line-height:1.25}footer small{display:block;font-size:15px;color:#5d503e;margin-top:3px}footer .icon{width:57px;height:57px;flex:none}\n.on{background:linear-gradient(#ffea81,#ffbe39)}.from{background:linear-gradient(#c3f9ea,#64dbc8)}\n#route{position:absolute;width:max-content;max-width:1300px;left:50%;transform:translateX(-50%);bottom:112px;border-radius:24px;background:#123650ed;color:white;padding:9px 18px;box-shadow:0 3px 7px #00436a44;display:flex;align-items:center;gap:18px}#route button{color:#183956;font-size:17px;padding:4px 13px;box-shadow:none;border-width:2px}\n#route b{color:#ffe27d}#rotate{display:none}@media(orientation:portrait){#rotate{display:grid;position:fixed;inset:0;background:#163752;color:#fff2cd;place-content:center;text-align:center}}\n</style>\n<main><canvas width=\"1440\" height=\"810\"></canvas>\n<header><div class=\"tab\"><i class=\"icon\" style=\"background-position:100% 100%\"></i>세계지도</div>\n<button id=\"here\" disabled></button><button id=\"trail\"></button><button id=\"reset\">전체 보기</button><button id=\"minus\" aria-label=\"축소\">−</button><button id=\"plus\" aria-label=\"확대\">＋</button><button id=\"exitMap\">돌아가기 ×</button></header>\n<div id=\"route\" aria-live=\"polite\"></div><footer></footer></main><div id=\"rotate\">기기를 가로로 돌려 주세요</div>\n<style>#here{background:#b7f4dc;color:#164c4d;opacity:1;cursor:default}#exitMap{color:white;background:#173b53;border-color:#ffe5af;box-shadow:0 4px #5c371f}#route{font-size:21px;gap:22px}#route button{padding:9px 16px;font-size:21px}.lines{font-size:17px;color:#c9ebf6}.history{max-width:870px;white-space:nowrap;overflow:auto}header button{font-size:22px;padding:11px 15px}footer button{font-size:21px}footer small{font-size:17px}.connections{display:flex;gap:10px;margin-top:8px}#route .connections button[aria-pressed=true]{background:#85efcd;border-color:#c5ffeb}#route:has(.connections){gap:14px}#route:has(.connections) button{white-space:nowrap}#route:has(.connections) .lines{margin-top:4px}</style>"
@@ -935,6 +956,7 @@ let historyMode=false
 
 const $=s=>root.querySelector(s),cv=$('canvas'),c=cv.getContext('2d'),map=new Image,icons=new Image
 const points=[[139.78,35.55,83,10,1],[2.55,49.013,-85,-19,3],[31.397,30.112,80,54,5],[-46.468,-23.432,112,23,6],[121.233,25.078,32,72,2],[12.252,41.805,-75,46,4],[126.451,37.469,-75,-45,0]]
+clearMapArt=()=>{releaseImage(map);releaseImage(icons)}
 prepareMap=full=>{requestImage(map,'assets/common/world-map-4ecd3eb881.webp');if(full)requestImage(icons,'assets/common/map-icons-2a36e80db9.webp')}
 drawMini=makeRouteMap(map,points)
 const scenery=[[9,-128,58,40],[8,-114,46,55],[9,-95,54,34],[9,-77,48,41],[11,-106,31,33],[10,-62,-5,46],[8,-69,-20,38],[8,-72,-41,32],[11,3,22,36],[10,20,-2,54],[9,32,63,34],[8,82,32,56],[8,97,35,45],[9,67,59,41],[9,91,60,43],[9,140,60,35],[10,103,12,37],[10,117,-2,30],[11,134,-26,44],[13,-28,1,48],[13,75,-22,53],[14,-139,-28,73],[12,-156,14,94],[12,-42,48,66],[12,166,-34,70],[12,53,-43,76],[12,-91,-38,59],[12,166,55,54]]
@@ -1123,12 +1145,37 @@ function challenge(i){
  if(i!==2)options.reverse()
  ask(prizes[i]+' 퀴즈',question,[['나중에'],...options])
 }
+// This budget covers Japan scene images, not total device memory.
+const imageBudget=72*1024*1024
+let stamp=0,roomStart=0
+function trimArt(){
+ const keys=Object.keys(art).sort((a,b)=>art[a].stamp-art[b].stamp)
+ const bytes=img=>img.naturalWidth*img.naturalHeight*4||0
+ let size=keys.reduce((sum,key)=>sum+bytes(art[key]),0)
+ for(const key of keys){
+  if(size<=imageBudget)break
+  const img=art[key]
+  if(img.stamp>=roomStart||img.loadingNow)continue
+  size-=bytes(img);delete art[key]
+ }
+}
+function clearArt(keepStation=false){
+ for(const key of Object.keys(art)){
+  if(keepStation&&(key==='station'||key==='pair104'))continue
+  releaseImage(art[key]);delete art[key]
+ }
+ for(const group of menus)for(const item of group||[]){
+  if(item[4]?.guideSrc)releaseImage(item[4])
+ }
+}
 function need(...keys){
  for(const key of keys){
   const suffix=['express','fuji'].includes(key)?'104':['station','kyoto'].includes(key)?'103':''
-  requestImage(art[key]??=new Image(),'japan/'+key+suffix+'.webp',()=>{
+  const img=art[key]??=new Image()
+  img.stamp=++stamp
+  requestImage(img,'japan/'+key+suffix+'.webp',()=>{
    if(!el.hidden&&maps[room]===key)ask('풍경을 불러오지 못했어요','다시 불러올까요?',[['공항으로',leave],['다시 시도',()=>need(key)]])
-  })
+  },trimArt)
  }
 }
 function prepareRoom(n){
@@ -1628,6 +1675,7 @@ function enter(n,fromShop=false){
  const previous=room
  prev=performance.now();room=n;panel.hidden=true;spots.hidden=hint.hidden=false;goal=null;held.clear();ride=railWait=0;facing=4
  X=n===11&&previous===12?1040:n===1?(fromShop?1380:previous===3?210:previous===5?1740:520):640;Y=n===1?530:603;trackStreet()
+ roomStart=stamp+1
  const destination=n===9?6:n===10?13:n===15?14:n===16?1:railDest
  if(riding(n)){
   if(n===7||n===8)need('rail-city','rail-near',girl?'rail-v94-green':'rail-v94-yellow')
@@ -1635,6 +1683,7 @@ function enter(n,fromShop=false){
   else need('coach','fuji',fujiKey('window'))
   prepareRoom(destination)
  }else prepareRoom(n)
+ trimArt()
  q('b').textContent=!riding(n)?'일본  ·  '+names[n]:n===9?'신칸센  ·  도쿄 → 교토':n===10?'신칸센  ·  교토 → 도쿄역':n===15?'버스  ·  도쿄 → 후지산':n===16?'버스  ·  후지산 → 도쿄':'전철  ·  '+names[railStart]+' → '+names[railDest]
  back.hidden=n<2;back.textContent=n===13?'전철 환승':n===14?'도쿄행 버스':n===11?'교토역으로':n===12?'전통 거리로':n===6?'도쿄로':n===4?'광장으로':n<6?'벚꽃 거리':'건너뛰기'
  back.onclick=()=>riding(n)?enter(destination):n===13?railChoice():n===14?coachChoice():n===11?enter(6):n===12?enter(11):n===6?kyotoReturn():n===4?lift(3):enter(1,n===2)
@@ -1644,6 +1693,7 @@ function enter(n,fromShop=false){
 }
 function leave(){
  if(scene)finish()
+ clearArt(true)
  cancelAnimationFrame(raf);held.clear();el.hidden=true;field.hidden=false;keys.clear();last=performance.now();cv.focus();anim=requestAnimationFrame(tick)
 }
 q('#jpExit').onclick=leave
@@ -1778,10 +1828,12 @@ function render(t){
  }
  raf=requestAnimationFrame(render)
 }
-return ()=>{
+function startTokyo(){
  if(trip.at!==0||!inside||fly||!el.hidden)return
  clearMove();closeTalk();cancelAnimationFrame(anim);field.hidden=true;el.hidden=false;bag='';enter(0);prev=performance.now();raf=requestAnimationFrame(render)
 }
+startTokyo.clearArt=clearArt
+return startTokyo
 })()
 </script></html>
 
