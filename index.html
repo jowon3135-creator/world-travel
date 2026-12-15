@@ -257,6 +257,7 @@ tpe.src='tpe.webp'
 const fco=new Image()
 fco.src='fco.webp'
 // Source outlines: roof, worktop, base, three centres, half-widths, floor line.
+// Source outlines: roof, worktop, base, three centres, half-widths, floor line.
 const terminalSizes=[
  [289,491,396,364,794,1227,151,136,151,410],
  [322,532,436,373,793,1213,145,135,162,436],
@@ -307,8 +308,8 @@ function terminalLayer(img,id){
  p.save()
  if(x===c){p.translate(1586,0);p.scale(-1,1)}
  p.beginPath();p.moveTo(245,414);p.lineTo(269,414)
- p.quadraticCurveTo(281,442,267,471);p.lineTo(251,485);p.lineTo(257,503);p.lineTo(234,503);p.lineTo(234,480);p.closePath();p.clip()
- p.translate(498,0);p.scale(-1,1);p.drawImage(img,0,0)
+ p.quadraticCurveTo(281,442,267,471);p.lineTo(251,485);p.lineTo(257,503);p.lineTo(242,503);p.lineTo(242,480);p.closePath();p.clip()
+ p.translate(494,0);p.scale(-1,1);p.drawImage(img,0,0);p.drawImage(img,224,480,20,23,234,480,20,23)
  p.restore()
  }
  const scale=154/(base-top)
