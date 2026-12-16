@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": 1,
+  "revision": 1,
+  "avatar": "girl",
+  "home": "ICN",
+  "checkpoint": {
+    "airport": "HND",
+    "place": "place.jp.tea",
+    "spawn": "spawn.entry"
+  },
+  "plan": null,
+  "favorites": [
+    "JP"
+  ],
+  "journeys": [
+    {
+      "id": "leg.demo.1",
+      "origin": "place.airport.icn",
+      "destination": "place.airport.hnd",
+      "mode": "flight"
+    },
+    {
+      "id": "leg.demo.2",
+      "origin": "place.airport.hnd",
+      "destination": "place.jp.haneda",
+      "mode": "walk"
+    },
+    {
+      "id": "leg.demo.3",
+      "origin": "place.jp.haneda",
+      "destination": "place.jp.sakura",
+      "mode": "rail"
+    },
+    {
+      "id": "leg.demo.4",
+      "origin": "place.jp.sakura",
+      "destination": "place.jp.store",
+      "mode": "walk"
+    },
+    {
+      "id": "leg.demo.5",
+      "origin": "place.jp.store",
+      "destination": "place.jp.sakura",
+      "mode": "walk"
+    },
+    {
+      "id": "leg.demo.6",
+      "origin": "place.jp.sakura",
+      "destination": "place.jp.tokyo",
+      "mode": "rail"
+    },
+    {
+      "id": "leg.demo.7",
+      "origin": "place.jp.tokyo",
+      "destination": "place.jp.kyoto",
+      "mode": "express"
+    },
+    {
+      "id": "leg.demo.8",
+      "origin": "place.jp.kyoto",
+      "destination": "place.jp.higashi",
+      "mode": "walk"
+    },
+    {
+      "id": "leg.demo.9",
+      "origin": "place.jp.higashi",
+      "destination": "place.jp.tea",
+      "mode": "walk"
+    }
+  ],
+  "met": [
+    "npc.npc01",
+    "npc.jp.haruto"
+  ],
+  "journal": {
+    "fact.jp.origami": {
+      "npc": "npc.npc01",
+      "place": "place.kr.plaza",
+      "order": 1
+    },
+    "fact.jp.onigiri": {
+      "npc": "npc.jp.haruto",
+      "place": "place.jp.store",
+      "order": 2
+    }
+  },
+  "activities": [
+    "act.jp.onigiri",
+    "act.jp.fan",
+    "act.jp.matcha"
+  ],
+  "photos": {
+    "photo.jp.onigiri": {
+      "avatar": "girl",
+      "place": "place.jp.store",
+      "order": 3
+    },
+    "photo.jp.fan": {
+      "avatar": "girl",
+      "place": "place.jp.higashi",
+      "order": 4
+    },
+    "photo.jp.matcha": {
+      "avatar": "girl",
+      "place": "place.jp.tea",
+      "order": 6
+    }
+  },
+  "souvenirs": {
+    "item.jp.fan": {
+      "place": "place.jp.higashi",
+      "order": 5
+    }
+  }
+}

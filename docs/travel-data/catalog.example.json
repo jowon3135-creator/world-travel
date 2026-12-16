@@ -1,0 +1,308 @@
+{
+  "catalogVersion": 1,
+  "legacyAirportIndices": [
+    "HND",
+    "CDG",
+    "CAI",
+    "GRU",
+    "TPE",
+    "FCO",
+    "ICN"
+  ],
+  "airportCountries": {
+    "HND": "JP",
+    "CDG": "FR",
+    "CAI": "EG",
+    "GRU": "BR",
+    "TPE": "TW",
+    "FCO": "IT",
+    "ICN": "KR"
+  },
+  "legacyRooms": {
+    "0": "place.jp.haneda",
+    "1": "place.jp.sakura",
+    "2": "place.jp.store",
+    "3": "place.jp.tower",
+    "4": "place.jp.deck",
+    "5": "place.jp.festival",
+    "6": "place.jp.kyoto",
+    "11": "place.jp.higashi",
+    "12": "place.jp.tea",
+    "13": "place.jp.tokyo",
+    "14": "place.jp.lake"
+  },
+  "scenes": {
+    "act.jp.taiyaki": {
+      "title": "도미빵",
+      "country": "JP",
+      "places": [
+        "place.jp.sakura"
+      ],
+      "legacyList": "japanSnacks",
+      "photo": "photo.jp.taiyaki",
+      "souvenir": null,
+      "art": {
+        "sheet": "japan/snacks.webp",
+        "column": 0,
+        "rows": {
+          "boy": 0,
+          "girl": 1
+        }
+      }
+    },
+    "act.jp.onigiri": {
+      "title": "주먹밥",
+      "country": "JP",
+      "places": [
+        "place.jp.store"
+      ],
+      "legacyList": "japanSnacks",
+      "photo": "photo.jp.onigiri",
+      "souvenir": null,
+      "art": {
+        "sheet": "japan/snacks.webp",
+        "column": 1,
+        "rows": {
+          "boy": 0,
+          "girl": 1
+        }
+      }
+    },
+    "act.jp.melonpan": {
+      "title": "멜론빵",
+      "country": "JP",
+      "places": [
+        "place.jp.store"
+      ],
+      "legacyList": "japanSnacks",
+      "photo": "photo.jp.melonpan",
+      "souvenir": null,
+      "art": {
+        "sheet": "japan/snacks.webp",
+        "column": 2,
+        "rows": {
+          "boy": 0,
+          "girl": 1
+        }
+      }
+    },
+    "act.jp.tower-photo": {
+      "title": "도쿄 타워 기념사진",
+      "country": "JP",
+      "places": [
+        "place.jp.tower"
+      ],
+      "legacyList": "tokyoKeepsakes",
+      "photo": "photo.jp.tower-photo",
+      "souvenir": null,
+      "art": {
+        "sheet": "japan/memories.webp",
+        "column": 0,
+        "rows": {
+          "boy": 0,
+          "girl": 1
+        }
+      }
+    },
+    "act.jp.tower-model": {
+      "title": "도쿄 타워 모형",
+      "country": "JP",
+      "places": [
+        "place.jp.tower"
+      ],
+      "legacyList": "tokyoKeepsakes",
+      "photo": "photo.jp.tower-model",
+      "souvenir": "item.jp.tower-model",
+      "art": {
+        "sheet": "japan/memories.webp",
+        "column": 1,
+        "rows": {
+          "boy": 0,
+          "girl": 1
+        }
+      }
+    },
+    "act.jp.takoyaki": {
+      "title": "타코야키",
+      "country": "JP",
+      "places": [
+        "place.jp.festival"
+      ],
+      "legacyList": "japanSnacks",
+      "photo": "photo.jp.takoyaki",
+      "souvenir": null,
+      "art": {
+        "sheet": "japan/memories.webp",
+        "column": 2,
+        "rows": {
+          "boy": 0,
+          "girl": 1
+        }
+      }
+    },
+    "act.jp.candy-apple": {
+      "title": "사과사탕",
+      "country": "JP",
+      "places": [
+        "place.jp.festival"
+      ],
+      "legacyList": "japanSnacks",
+      "photo": "photo.jp.candy-apple",
+      "souvenir": null,
+      "art": {
+        "sheet": "japan/memories.webp",
+        "column": 3,
+        "rows": {
+          "boy": 0,
+          "girl": 1
+        }
+      }
+    },
+    "act.jp.fan": {
+      "title": "단풍 부채",
+      "country": "JP",
+      "places": [
+        "place.jp.higashi"
+      ],
+      "legacyList": "kyotoKeepsakes",
+      "photo": "photo.jp.fan",
+      "souvenir": "item.jp.fan",
+      "art": {
+        "sheet": "japan/kcards.webp",
+        "column": 0,
+        "rows": {
+          "boy": 0,
+          "girl": 1
+        }
+      }
+    },
+    "act.jp.pagoda": {
+      "title": "오층탑 기념사진",
+      "country": "JP",
+      "places": [
+        "place.jp.higashi"
+      ],
+      "legacyList": "kyotoKeepsakes",
+      "photo": "photo.jp.pagoda",
+      "souvenir": null,
+      "art": {
+        "sheet": "japan/kcards.webp",
+        "column": 1,
+        "rows": {
+          "boy": 0,
+          "girl": 1
+        }
+      }
+    },
+    "act.jp.matcha": {
+      "title": "말차",
+      "country": "JP",
+      "places": [
+        "place.jp.tea"
+      ],
+      "legacyList": "kyotoKeepsakes",
+      "photo": "photo.jp.matcha",
+      "souvenir": null,
+      "art": {
+        "sheet": "japan/kcards.webp",
+        "column": 2,
+        "rows": {
+          "boy": 0,
+          "girl": 1
+        }
+      }
+    },
+    "act.jp.wagashi": {
+      "title": "꽃 화과자",
+      "country": "JP",
+      "places": [
+        "place.jp.tea"
+      ],
+      "legacyList": "kyotoKeepsakes",
+      "photo": "photo.jp.wagashi",
+      "souvenir": null,
+      "art": {
+        "sheet": "japan/kcards.webp",
+        "column": 3,
+        "rows": {
+          "boy": 0,
+          "girl": 1
+        }
+      }
+    },
+    "act.jp.goldfish": {
+      "title": "금붕어 세 마리",
+      "country": "JP",
+      "places": [
+        "place.jp.festival"
+      ],
+      "legacyList": null,
+      "photo": "photo.jp.goldfish",
+      "souvenir": null,
+      "art": {
+        "boy": "japan/goldfish-boy.webp",
+        "girl": "japan/goldfish-girl.webp"
+      }
+    },
+    "act.jp.bus-window": {
+      "title": "버스 창가",
+      "country": "JP",
+      "places": [
+        "place.jp.sakura",
+        "place.jp.lake"
+      ],
+      "legacyList": null,
+      "photo": "photo.jp.bus-window",
+      "souvenir": null,
+      "art": {
+        "boy": "japan/fuji-window-boy.webp",
+        "girl": "japan/fuji-window-girl.webp"
+      }
+    },
+    "act.jp.fuji-lake": {
+      "title": "후지산 기념사진",
+      "country": "JP",
+      "places": [
+        "place.jp.lake"
+      ],
+      "legacyList": "fujiKeepsakes",
+      "photo": "photo.jp.fuji-lake",
+      "souvenir": null,
+      "art": {
+        "boy": "japan/fuji-lake-boy.webp",
+        "girl": "japan/fuji-lake-girl.webp"
+      }
+    },
+    "act.jp.fuji-model": {
+      "title": "후지산 미니어처",
+      "country": "JP",
+      "places": [
+        "place.jp.lake"
+      ],
+      "legacyList": "fujiKeepsakes",
+      "photo": "photo.jp.fuji-model",
+      "souvenir": "item.jp.fuji-model",
+      "art": {
+        "boy": "japan/fuji-gift-boy.webp",
+        "girl": "japan/fuji-gift-girl.webp"
+      }
+    }
+  },
+  "facts": {
+    "fact.jp.origami": {
+      "country": "JP",
+      "text": "일본에서는 종이접기를 오리가미라고 해요.",
+      "sources": [
+        "npc.npc01.intro"
+      ]
+    },
+    "fact.jp.onigiri": {
+      "country": "JP",
+      "text": "일본에서는 주먹밥을 오니기리라고 불러요.",
+      "sources": [
+        "npc.npc01.snack",
+        "npc.jp.haruto.intro"
+      ]
+    }
+  }
+}

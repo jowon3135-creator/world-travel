@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "World Travel | progress v1",
+  "$defs": {
+    "place": {
+      "type": "string",
+      "pattern": "^place\\.[a-z0-9]+(?:[.-][a-z0-9]+)*$",
+      "maxLength": 96
+    },
+    "airport": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "maxLength": 3
+    },
+    "order": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "avatar": {
+      "enum": [
+        "boy",
+        "girl"
+      ]
+    }
+  },
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "catalogVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "avatar": {
+      "enum": [
+        "boy",
+        "girl"
+      ]
+    },
+    "home": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "maxLength": 3
+    },
+    "checkpoint": {
+      "type": "object",
+      "properties": {
+        "airport": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "maxLength": 3
+        },
+        "place": {
+          "type": "string",
+          "pattern": "^place\\.[a-z0-9]+(?:[.-][a-z0-9]+)*$",
+          "maxLength": 96
+        },
+        "spawn": {
+          "type": "string",
+          "pattern": "^spawn\\.[a-z0-9]+(?:[.-][a-z0-9]+)*$",
+          "maxLength": 96
+        }
+      },
+      "required": [
+        "airport",
+        "place",
+        "spawn"
+      ],
+      "additionalProperties": false
+    },
+    "plan": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "goal": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$",
+              "maxLength": 3
+            },
+            "next": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[A-Z]{3}$",
+                  "maxLength": 3
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "carrier": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^carrier\\.[a-z0-9]+(?:[.-][a-z0-9]+)*$",
+                  "maxLength": 96
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "goal",
+            "next",
+            "carrier"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "favorites": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z]{2}$",
+        "maxLength": 2
+      },
+      "uniqueItems": true
+    },
+    "journeys": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^leg\\.[a-z0-9]+(?:[.-][a-z0-9]+)*$",
+            "maxLength": 96
+          },
+          "origin": {
+            "type": "string",
+            "pattern": "^place\\.[a-z0-9]+(?:[.-][a-z0-9]+)*$",
+            "maxLength": 96
+          },
+          "destination": {
+            "type": "string",
+            "pattern": "^place\\.[a-z0-9]+(?:[.-][a-z0-9]+)*$",
+            "maxLength": 96
+          },
+          "mode": {
+            "enum": [
+              "walk",
+              "rail",
+              "express",
+              "bus",
+              "flight"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "origin",
+          "destination",
+          "mode"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true
+    },
+    "met": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^npc\\.[a-z0-9]+(?:[.-][a-z0-9]+)*$",
+        "maxLength": 96
+      },
+      "uniqueItems": true
+    },
+    "journal": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^fact\\.[a-z0-9]+(?:[.-][a-z0-9]+)*$",
+        "maxLength": 96
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "npc": {
+            "type": "string",
+            "pattern": "^npc\\.[a-z0-9]+(?:[.-][a-z0-9]+)*$",
+            "maxLength": 96
+          },
+          "place": {
+            "type": "string",
+            "pattern": "^place\\.[a-z0-9]+(?:[.-][a-z0-9]+)*$",
+            "maxLength": 96
+          },
+          "order": {
+            "$ref": "#/$defs/order"
+          }
+        },
+        "required": [
+          "npc",
+          "place",
+          "order"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "activities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^act\\.[a-z0-9]+(?:[.-][a-z0-9]+)*$",
+        "maxLength": 96
+      },
+      "uniqueItems": true
+    },
+    "photos": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^photo\\.[a-z0-9]+(?:[.-][a-z0-9]+)*$",
+        "maxLength": 96
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "avatar": {
+            "$ref": "#/$defs/avatar"
+          },
+          "place": {
+            "type": "string",
+            "pattern": "^place\\.[a-z0-9]+(?:[.-][a-z0-9]+)*$",
+            "maxLength": 96
+          },
+          "order": {
+            "$ref": "#/$defs/order"
+          }
+        },
+        "required": [
+          "avatar",
+          "place",
+          "order"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "souvenirs": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^item\\.[a-z0-9]+(?:[.-][a-z0-9]+)*$",
+        "maxLength": 96
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "place": {
+            "type": "string",
+            "pattern": "^place\\.[a-z0-9]+(?:[.-][a-z0-9]+)*$",
+            "maxLength": 96
+          },
+          "order": {
+            "$ref": "#/$defs/order"
+          }
+        },
+        "required": [
+          "place",
+          "order"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "catalogVersion",
+    "revision",
+    "avatar",
+    "home",
+    "checkpoint",
+    "plan",
+    "favorites",
+    "journeys",
+    "met",
+    "journal",
+    "activities",
+    "photos",
+    "souvenirs"
+  ],
+  "additionalProperties": false
+}
